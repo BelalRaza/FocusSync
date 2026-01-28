@@ -141,6 +141,12 @@ export const storage = {
     this.setRecentSessions(filtered);
   },
 
+  removeRecentSessionByCode(code: string): void {
+    const sessions = this.getRecentSessions();
+    const filtered = sessions.filter((s) => s.code !== code);
+    this.setRecentSessions(filtered);
+  },
+
   // Clear all session data
   clearSessionData(sessionId: string): void {
     this.deleteSessionState(sessionId);

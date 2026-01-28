@@ -311,10 +311,31 @@ const SessionScreenContentWrapper: React.FC<{
   // Show sync errors using custom alert
   useEffect(() => {
     if (syncError) {
-      alert.error('Connection Error', syncError);
+      // Check if session has ended or doesn't exist
+      const errorLower = syncError.toLowerCase();
+      if (errorLower.includes('ended') || errorLower.includes('not found')) {
+        alert.show({
+          title: 'Session Unavailable',
+          message: 'This session has ended or no longer exists.',
+          type: 'info',
+          buttons: [{
+            text: 'OK',
+            style: 'default',
+            onPress: () => {
+              // Remove from recent sessions
+              if (route.params.sessionCode) {
+                storage.removeRecentSessionByCode(route.params.sessionCode);
+              }
+              navigation.replace('Home');
+            },
+          }],
+        });
+      } else {
+        alert.error('Connection Error', syncError);
+      }
       clearSyncError();
     }
-  }, [syncError, alert, clearSyncError]);
+  }, [syncError, alert, clearSyncError, navigation, route.params.sessionCode]);
 
   return (
     <SessionScreenContent

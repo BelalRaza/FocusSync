@@ -247,6 +247,11 @@ const HomeScreen: React.FC<HomeScreenProps> = ({ navigation }) => {
           />
         </View>
       )}
+
+      {/* Version Footer */}
+      <View style={styles.versionContainer}>
+        <Text style={styles.versionText}>v1.0.0</Text>
+      </View>
     </KeyboardAvoidingView>
   );
 };
@@ -371,6 +376,14 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
     fontSize: 12,
     fontWeight: '600',
+  },
+  versionContainer: {
+    alignItems: 'center',
+    paddingVertical: 16,
+  },
+  versionText: {
+    color: '#4B5563',
+    fontSize: 12,
   },
 });
 
