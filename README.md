@@ -1,97 +1,90 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# FocusSync
 
-# Getting Started
+> **Real-time collaborative focus session engine.**
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 🚀 Overview
+**FocusSync** is a mobile-first distributed system designed to synchronize focus sessions across multiple users in real-time. Built with **React Native** for high-performance mobile experiences and **Node.js/WebSockets** for low-latency synchronization, it robustly manages session state to keep all participants aligned.
 
-## Step 1: Start Metro
+## ✨ Key Features
+- **Real-time Synchronization**: Instant state updates across devices using a custom WebSocket implementation.
+- **Robust Session Management**: Centralized session tracking with `sessionManager` and `eventValidator` to ensure data consistency.
+- **High Performance**: Optimized mobile client using `react-native-mmkv` for ultra-fast local storage.
+- **Cross-Platform**: Runs smoothly on both iOS and Android.
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 🛠 Tech Stack
+### Client
+- **Framework**: [React Native](https://reactnative.dev) (0.83)
+- **Language**: TypeScript
+- **Navigation**: React Navigation 7
+- **Storage**: `react-native-mmkv`
+- **Utilities**: `uuid`, `react-native-safe-area-context`
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+### Server
+- **Runtime**: Node.js
+- **Communication**: WebSockets (`ws`)
+- **API**: Express
+- **Architecture**: Event-driven validation and broadcasting
 
-```sh
-# Using npm
+## 📦 Getting Started
+
+### Prerequisites
+- Node.js >= 20
+- Watchman
+- Ruby (for iOS dependencies)
+- Android Studio / Xcode
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/yourusername/FocusSync.git
+   cd FocusSync
+   ```
+
+2. **Install Client Dependencies**
+   ```bash
+   npm install
+   # For iOS
+   cd ios && pod install && cd ..
+   ```
+
+3. **Install Server Dependencies**
+   ```bash
+   cd server
+   npm install
+   ```
+
+## 🏃‍♂️ Running the Project
+
+### 1. Start the Server
+The backend handles the real-time synchronization.
+```bash
+cd server
 npm start
-
-# OR using Yarn
-yarn start
+# Server runs on port 8080 (default)
 ```
 
-## Step 2: Build and run your app
+### 2. Start the Client
+Open a new terminal window for the React Native Metro bundler.
+```bash
+npm start
+```
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+### 3. Launch the App
+Run on your emulator or connected device.
 
-### Android
-
-```sh
-# Using npm
+**Android**:
+```bash
 npm run android
-
-# OR using Yarn
-yarn android
 ```
 
-### iOS
-
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
-
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
-
-```sh
-bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
-bundle exec pod install
-```
-
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-```sh
-# Using npm
+**iOS**:
+```bash
 npm run ios
-
-# OR using Yarn
-yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## 🤝 Contributing
+Contributions are welcome! Please open an issue to discuss proposed changes or submit a pull request.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+## 📄 License
+This project is private/licensed under ISC.
