@@ -26,7 +26,7 @@ const Timer: React.FC<TimerProps> = ({ size = 'large' }) => {
 
     const elapsed = getElapsedFromTimestamp(timer.startedAt, timer.elapsed);
     const remaining = Math.max(0, timer.totalDuration - elapsed);
-    
+
     setDisplayTime(formatDuration(remaining));
     setProgress(remaining / timer.totalDuration);
 
@@ -41,7 +41,10 @@ const Timer: React.FC<TimerProps> = ({ size = 'large' }) => {
     updateDisplay();
 
     if (timer?.status === 'active') {
-      const interval = setInterval(updateDisplay, TIMER_CONFIG.UPDATE_INTERVAL_MS);
+      const interval = setInterval(
+        updateDisplay,
+        TIMER_CONFIG.UPDATE_INTERVAL_MS,
+      );
       return () => clearInterval(interval);
     }
   }, [timer, updateDisplay]);
@@ -61,7 +64,7 @@ const Timer: React.FC<TimerProps> = ({ size = 'large' }) => {
             duration: 1000,
             useNativeDriver: true,
           }),
-        ])
+        ]),
       );
       pulse.start();
       return () => pulse.stop();
@@ -122,7 +125,7 @@ const Timer: React.FC<TimerProps> = ({ size = 'large' }) => {
           },
         ]}
       />
-      
+
       {/* Progress indicator */}
       <View
         style={[
@@ -131,8 +134,9 @@ const Timer: React.FC<TimerProps> = ({ size = 'large' }) => {
             width: sizeStyles.containerSize - 16,
             height: sizeStyles.containerSize - 16,
             borderColor: statusColor,
-            borderTopColor: 'transparent',
-            borderRightColor: 'transparent',
+          },
+          styles.transparentBorders,
+          {
             transform: [{ rotate: `${(1 - progress) * 360}deg` }],
           },
         ]}
@@ -186,6 +190,10 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginTop: 8,
     letterSpacing: 2,
+  },
+  transparentBorders: {
+    borderTopColor: 'transparent',
+    borderRightColor: 'transparent',
   },
 });
 

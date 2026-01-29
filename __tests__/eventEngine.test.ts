@@ -3,11 +3,10 @@
 import {
   createEvent,
   applyEvent,
-  applyEvents,
   calculateElapsed,
   calculateRemaining,
 } from '../src/engine/eventEngine';
-import { EventType, SessionState, FocusEvent } from '../src/types';
+import { EventType, SessionState } from '../src/types';
 
 describe('eventEngine', () => {
   describe('createEvent', () => {
@@ -17,7 +16,7 @@ describe('eventEngine', () => {
         { startedAt: Date.now() },
         'session-123',
         'user-456',
-        1
+        1,
       );
 
       expect(event).toHaveProperty('id');
@@ -35,14 +34,14 @@ describe('eventEngine', () => {
         { startedAt: Date.now() },
         'session-123',
         'user-456',
-        1
+        1,
       );
       const event2 = createEvent(
         EventType.TIMER_STARTED,
         { startedAt: Date.now() },
         'session-123',
         'user-456',
-        1
+        1,
       );
 
       expect(event1.id).not.toBe(event2.id);
@@ -67,7 +66,7 @@ describe('eventEngine', () => {
         },
         'session-123',
         'host-123',
-        0
+        0,
       );
 
       const appliedEventIds = new Set<string>();
@@ -97,7 +96,7 @@ describe('eventEngine', () => {
         },
         'session-123',
         'host-123',
-        0
+        0,
       );
 
       const appliedEventIds = new Set<string>();
@@ -105,7 +104,11 @@ describe('eventEngine', () => {
       appliedEventIds.add(createSessionEvent.id);
 
       // Try to apply the same event again
-      const result2 = applyEvent(result1.state, createSessionEvent, appliedEventIds);
+      const result2 = applyEvent(
+        result1.state,
+        createSessionEvent,
+        appliedEventIds,
+      );
 
       expect(result2.applied).toBe(false);
       expect(result2.state).toBe(result1.state);
@@ -129,11 +132,15 @@ describe('eventEngine', () => {
         },
         'session-123',
         'host-123',
-        0
+        0,
       );
 
       const appliedEventIds = new Set<string>();
-      const createResult = applyEvent(null, createSessionEvent, appliedEventIds);
+      const createResult = applyEvent(
+        null,
+        createSessionEvent,
+        appliedEventIds,
+      );
       appliedEventIds.add(createSessionEvent.id);
 
       const now = Date.now();
@@ -142,10 +149,14 @@ describe('eventEngine', () => {
         { startedAt: now },
         'session-123',
         'host-123',
-        1
+        1,
       );
 
-      const startResult = applyEvent(createResult.state, timerStartedEvent, appliedEventIds);
+      const startResult = applyEvent(
+        createResult.state,
+        timerStartedEvent,
+        appliedEventIds,
+      );
 
       expect(startResult.applied).toBe(true);
       expect(startResult.state?.timer.status).toBe('active');
@@ -181,11 +192,15 @@ describe('eventEngine', () => {
         { startedAt: Date.now() },
         'session-123',
         'host-123',
-        5
+        5,
       );
 
       const appliedEventIds = new Set<string>();
-      const result = applyEvent(endedSession, timerStartedEvent, appliedEventIds);
+      const result = applyEvent(
+        endedSession,
+        timerStartedEvent,
+        appliedEventIds,
+      );
 
       expect(result.applied).toBe(false);
       expect(result.state).toBe(endedSession);

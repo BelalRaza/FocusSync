@@ -12,12 +12,15 @@ import {
 } from 'react-native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RouteProp } from '@react-navigation/native';
-import {
-  SessionProvider,
-  useSession,
-} from '../state/SessionContext';
+import { SessionProvider, useSession } from '../state/SessionContext';
 import { SyncManager } from '../sync/SyncManager';
-import { Timer, SessionControls, ParticipantList, ConfigPanel, useAlert } from '../components';
+import {
+  Timer,
+  SessionControls,
+  ParticipantList,
+  ConfigPanel,
+  useAlert,
+} from '../components';
 import { storage } from '../storage/Storage';
 import { SessionConfig, FocusEvent, SessionState } from '../types';
 import { ConnectionState } from '../sync/ConnectionManager';
@@ -53,18 +56,16 @@ const SessionScreenContent: React.FC<{
   route: SessionScreenRouteProp;
   syncManagerRef: React.MutableRefObject<SyncManager | null>;
   connectionState: ConnectionState;
-}> = ({ navigation, route, syncManagerRef, connectionState }) => {
+}> = ({ navigation, route: _route, syncManagerRef, connectionState }) => {
   const { session } = useSession();
   const [showConfig, setShowConfig] = useState(false);
   const alert = useAlert();
-
-  const { userId } = route.params;
 
   // Handle session end
   const handleSessionEnd = useCallback(() => {
     alert.success(
       'Session Ended',
-      'Great work! The focus session has been completed.'
+      'Great work! The focus session has been completed.',
     );
     setTimeout(() => navigation.replace('Home'), 1500);
   }, [navigation, alert]);
@@ -77,7 +78,7 @@ const SessionScreenContent: React.FC<{
       () => {
         syncManagerRef.current?.disconnect();
         navigation.replace('Home');
-      }
+      },
     );
   }, [navigation, syncManagerRef, alert]);
 
@@ -185,12 +186,14 @@ const SessionScreenContent: React.FC<{
 
 // Main Session Screen component - manages sync and wraps content with provider
 const SessionScreen: React.FC<SessionScreenProps> = ({ navigation, route }) => {
-  const { userId, userName, isHost, sessionCode, sessionName, config } = route.params;
-  
+  const { userId, userName, isHost, sessionCode, sessionName, config } =
+    route.params;
+
   const syncManagerRef = useRef<SyncManager | null>(null);
-  const [connectionState, setConnectionState] = useState<ConnectionState>('connecting');
+  const [connectionState, setConnectionState] =
+    useState<ConnectionState>('connecting');
   const [syncError, setSyncError] = useState<string | null>(null);
-  
+
   // These refs hold the dispatch functions from context
   // We use refs to avoid recreating SyncManager when these change
   const dispatchRef = useRef<any>(null);
@@ -215,13 +218,17 @@ const SessionScreen: React.FC<SessionScreenProps> = ({ navigation, route }) => {
         console.log('Disconnected from server');
         setConnectedRef.current?.(false);
       },
-      onConnectionStateChange: (state) => {
+      onConnectionStateChange: state => {
         console.log('Connection state:', state);
         setConnectionState(state);
       },
       onEventAccepted: (eventId, serverVersion) => {
         console.log('Event accepted:', eventId, 'version:', serverVersion);
-        dispatchRef.current?.({ type: 'CONFIRM_EVENT', eventId, serverVersion });
+        dispatchRef.current?.({
+          type: 'CONFIRM_EVENT',
+          eventId,
+          serverVersion,
+        });
       },
       onEventRejected: (eventId, reason) => {
         console.warn('Event rejected:', eventId, 'reason:', reason);
@@ -242,7 +249,7 @@ const SessionScreen: React.FC<SessionScreenProps> = ({ navigation, route }) => {
           lastJoinedAt: Date.now(),
         });
       },
-      onError: (message) => {
+      onError: message => {
         console.error('Sync error:', message);
         setSyncError(message);
       },
@@ -264,10 +271,7 @@ const SessionScreen: React.FC<SessionScreenProps> = ({ navigation, route }) => {
   }, [userId, userName, isHost, sessionCode, sessionName, config]);
 
   return (
-    <SessionProvider
-      initialUserId={userId}
-      onEventCreated={handleEventCreated}
-    >
+    <SessionProvider initialUserId={userId} onEventCreated={handleEventCreated}>
       <SessionScreenContentWrapper
         navigation={navigation}
         route={route}
@@ -292,7 +296,16 @@ const SessionScreenContentWrapper: React.FC<{
   setConnectedRef: React.MutableRefObject<any>;
   syncError: string | null;
   clearSyncError: () => void;
-}> = ({ navigation, route, syncManagerRef, connectionState, dispatchRef, setConnectedRef, syncError, clearSyncError }) => {
+}> = ({
+  navigation,
+  route,
+  syncManagerRef,
+  connectionState,
+  dispatchRef,
+  setConnectedRef,
+  syncError,
+  clearSyncError,
+}) => {
   const { dispatch, setConnected, setUserId } = useSession();
   const { userId } = route.params;
   const alert = useAlert();
@@ -318,17 +331,19 @@ const SessionScreenContentWrapper: React.FC<{
           title: 'Session Unavailable',
           message: 'This session has ended or no longer exists.',
           type: 'info',
-          buttons: [{
-            text: 'OK',
-            style: 'default',
-            onPress: () => {
-              // Remove from recent sessions
-              if (route.params.sessionCode) {
-                storage.removeRecentSessionByCode(route.params.sessionCode);
-              }
-              navigation.replace('Home');
+          buttons: [
+            {
+              text: 'OK',
+              style: 'default',
+              onPress: () => {
+                // Remove from recent sessions
+                if (route.params.sessionCode) {
+                  storage.removeRecentSessionByCode(route.params.sessionCode);
+                }
+                navigation.replace('Home');
+              },
             },
-          }],
+          ],
         });
       } else {
         alert.error('Connection Error', syncError);

@@ -11,9 +11,7 @@ export interface HeartbeatCallbacks {
  * Start heartbeat mechanism
  * Returns a cleanup function
  */
-export function startHeartbeat(
-  callbacks: HeartbeatCallbacks
-): () => void {
+export function startHeartbeat(callbacks: HeartbeatCallbacks): () => void {
   let pingInterval: ReturnType<typeof setInterval> | null = null;
   let pongTimeout: ReturnType<typeof setTimeout> | null = null;
   let isWaitingForPong = false;
@@ -36,14 +34,6 @@ export function startHeartbeat(
       cleanup();
       callbacks.onTimeout();
     }, HEARTBEAT_CONFIG.TIMEOUT_MS);
-  };
-
-  const onPongReceived = () => {
-    isWaitingForPong = false;
-    if (pongTimeout) {
-      clearTimeout(pongTimeout);
-      pongTimeout = null;
-    }
   };
 
   const cleanup = () => {
@@ -90,7 +80,7 @@ export class HeartbeatManager {
     this.isRunning = true;
     this.pingInterval = setInterval(
       () => this.sendPing(),
-      HEARTBEAT_CONFIG.INTERVAL_MS
+      HEARTBEAT_CONFIG.INTERVAL_MS,
     );
   }
 

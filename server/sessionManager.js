@@ -1,6 +1,5 @@
 // Session Manager - Handles session state on the server
 
-const { v4: uuidv4 } = require('uuid');
 const { validateEvent, EVENT_TYPES } = require('./eventValidator');
 
 const MINUTES_TO_MS = 60 * 1000;
@@ -108,10 +107,10 @@ class SessionManager {
 
     // Apply the event based on type
     const updatedSession = this.applyEventToSession(session, event);
-    
+
     // Increment version
     updatedSession.version = session.version + 1;
-    
+
     // Store updated session
     this.sessions.set(sessionId, updatedSession);
 
@@ -164,9 +163,10 @@ class SessionManager {
         break;
 
       case EVENT_TYPES.CONFIG_UPDATED: {
-        const { focusDuration, breakDuration, focusMode, soundEnabled } = event.payload;
+        const { focusDuration, breakDuration, focusMode, soundEnabled } =
+          event.payload;
         newSession.config = { ...session.config };
-        
+
         if (focusDuration !== undefined) {
           newSession.config.focusDuration = focusDuration;
           newSession.timer = {

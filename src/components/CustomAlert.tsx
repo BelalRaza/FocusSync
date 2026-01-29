@@ -108,18 +108,21 @@ const CustomAlert: React.FC<CustomAlertProps> = ({
         return {
           bg: '#DC2626',
           text: '#FFFFFF',
+          borderWidth: 0,
         };
       case 'cancel':
         return {
           bg: 'transparent',
           text: '#9CA3AF',
           border: '#374151',
+          borderWidth: 1,
         };
       case 'default':
       default:
         return {
           bg: '#3B82F6',
           text: '#FFFFFF',
+          borderWidth: 0,
         };
     }
   };
@@ -150,7 +153,10 @@ const CustomAlert: React.FC<CustomAlertProps> = ({
         >
           {/* Icon */}
           <View
-            style={[styles.iconContainer, { backgroundColor: typeStyles.iconBg }]}
+            style={[
+              styles.iconContainer,
+              { backgroundColor: typeStyles.iconBg },
+            ]}
           >
             <Text style={[styles.iconText, { color: typeStyles.iconColor }]}>
               {typeStyles.icon}
@@ -175,7 +181,7 @@ const CustomAlert: React.FC<CustomAlertProps> = ({
                     {
                       backgroundColor: buttonStyle.bg,
                       borderColor: buttonStyle.border || buttonStyle.bg,
-                      borderWidth: button.style === 'cancel' ? 1 : 0,
+                      borderWidth: buttonStyle.borderWidth,
                     },
                     buttons.length > 1 && styles.buttonHalf,
                   ]}
